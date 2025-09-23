@@ -8,7 +8,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.AddCircle
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Button
 import androidx.compose.material3.DrawerState
@@ -36,9 +40,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.samuelmassaranamadalena.livrosfirebase.datasource.Athentication
 import com.samuelmassaranamadalena.livrosfirebase.datasource.DataSource
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
@@ -49,22 +55,42 @@ fun salvarLivros(navController: NavController){
     var scope = rememberCoroutineScope()
 
     var DrawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val auth = Athentication()
 
     ModalNavigationDrawer(
         drawerState = DrawerState,
         drawerContent = {
             ModalDrawerSheet {
-                Text("Menu", modifier = Modifier.fillMaxWidth().padding(start = 20.dp, top = 10.dp, bottom = 5.dp), fontSize = 24.sp)
+                Text("Menu", modifier = Modifier.fillMaxWidth().padding(start = 20.dp, top = 10.dp, bottom = 5.dp), fontSize = 24.sp, fontWeight = FontWeight.Bold)
                 HorizontalDivider()
                 NavigationDrawerItem(
-                    label = {Text("Cadastro", modifier = Modifier.fillMaxWidth().padding(start = 20.dp, top = 10.dp, bottom = 5.dp), fontSize = 20.sp)},
+                    label = {Text("Cadastrar Livros", modifier = Modifier.fillMaxWidth().padding(start = 20.dp, top = 10.dp, bottom = 5.dp), fontSize = 20.sp)},
                     selected = false,
-                    onClick ={navController.navigate("cadastro")}
+                    icon = { Icon(Icons.Default.AddCircle, contentDescription = "", tint = Color.Gray)} ,
+                    onClick ={navController.navigate("cadastroL")}
                 )
                 NavigationDrawerItem(
                     label = { Text("Lista", modifier = Modifier.fillMaxWidth().padding(start = 20.dp, top = 10.dp, bottom = 5.dp), fontSize = 20.sp)},
                     selected = false,
+                    icon = { Icon(Icons.Default.Search, contentDescription = "", tint = Color.Gray)} ,
                     onClick = {navController.navigate("lista")}
+                )
+                HorizontalDivider()
+                Text("Usuário",  modifier = Modifier.fillMaxWidth().padding(start = 20.dp, top = 10.dp, bottom = 5.dp), fontSize = 24.sp,fontWeight = FontWeight.Bold)
+                NavigationDrawerItem(
+                    label = { Text(auth.user?.email.toString(), fontSize = 18.sp) },
+                    selected = false,
+                    icon = { Icon(Icons.Default.AccountCircle, contentDescription = "", tint = Color.Gray)} ,
+                    onClick = { }
+                )
+                NavigationDrawerItem(
+                    label = { Text( "Logout", color = Color.Red) },
+                    selected = false,
+                    icon = { Icon(Icons.Default.Close, contentDescription = "", tint = Color.Red)},
+                    onClick = {
+                        auth.logout()
+                        navController.navigate("Login")
+                    }
                 )
             }
         }
