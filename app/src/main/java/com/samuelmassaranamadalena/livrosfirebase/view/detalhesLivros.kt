@@ -41,6 +41,7 @@ import kotlinx.coroutines.launch
 fun detalharLivros(navController: NavController, titulo:String?, autor:String?, genero:String?){
     var drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     var scope = rememberCoroutineScope()
+    
     val auth = Athentication()
 
     ModalNavigationDrawer(
